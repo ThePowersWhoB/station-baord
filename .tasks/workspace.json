@@ -1,0 +1,15 @@
+{
+  "name": "Station Hub",
+  "description": "16-Column Kanban • Timeblock Routines • Burndown Velocity",
+  "emoji": "🚀",
+  "color": "#3b82f6",
+  "badgeBgClass": "bg-blue-500/10",
+  "badgeTextClass": "text-red-600 dark:text-red-400",
+  "backgroundColor": "",
+  "backgroundImage": "",
+  "backgroundOverlayOpacity": 0.3,
+  "autoSyncGoogleCalendar": false,
+  "autoSyncIntervalMinutes": 15,
+  "browserNotificationsEnabled": false,
+  "notificationSoundEnabled": true
+}

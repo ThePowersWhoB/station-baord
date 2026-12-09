@@ -1,0 +1,81 @@
+{
+  "links": [
+    {
+      "id": "lnk-gcal",
+      "label": "Google Calendar",
+      "url": "https://calendar.google.com",
+      "icon": "📅",
+      "tags": [
+        "calendar",
+        "scheduling"
+      ],
+      "color": "hover:border-blue-400"
+    },
+    {
+      "id": "lnk-calcom",
+      "label": "Cal.com",
+      "url": "https://cal.com",
+      "icon": "📞",
+      "tags": [
+        "calendar",
+        "booking"
+      ],
+      "color": "hover:border-neutral-500"
+    },
+    {
+      "id": "lnk-trello",
+      "label": "Trello",
+      "url": "https://trello.com",
+      "icon": "📋",
+      "tags": [
+        "tasks",
+        "kanban"
+      ],
+      "color": "hover:border-sky-400"
+    },
+    {
+      "id": "lnk-huly",
+      "label": "Huly",
+      "url": "https://huly.app",
+      "icon": "⚡",
+      "tags": [
+        "tasks",
+        "project"
+      ],
+      "color": "hover:border-purple-400"
+    },
+    {
+      "id": "lnk-odoo",
+      "label": "Odoo",
+      "url": "https://www.odoo.com",
+      "icon": "🏢",
+      "tags": [
+        "erp",
+        "business"
+      ],
+      "color": "hover:border-teal-400"
+    },
+    {
+      "id": "lnk-erpnext",
+      "label": "ERPNext",
+      "url": "https://erpnext.com",
+      "icon": "📊",
+      "tags": [
+        "erp",
+        "finance"
+      ],
+      "color": "hover:border-blue-500"
+    },
+    {
+      "id": "lnk-docs",
+      "label": "Ecomach Docs",
+      "url": "https://notion.so",
+      "icon": "🔗",
+      "tags": [
+        "docs",
+        "knowledge"
+      ],
+      "color": "hover:border-amber-400"
+    }
+  ]
+}

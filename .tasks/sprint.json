@@ -1,0 +1,255 @@
+{
+  "_readme": [
+    "Lifestyle & Career Optimization Station — Master Tracking Schema",
+    "Tracks Sprint burndowns, 45m Focus Bursts, and Surrendered O/M Roadblock Issue Logs.",
+    "Unit: 'bursts' (1 burst = 45 min focus block), 'hours', or 'tasks'."
+  ],
+  "station": "The Lifestyle & Career Optimization Station",
+  "unit": "bursts",
+  "burst_duration_minutes": 45,
+  "sprints": [
+    {
+      "sprint_id": "sprint-03",
+      "name": "Sprint 03: Monkies",
+      "start_date": "2026-09-14",
+      "end_date": "2026-09-28",
+      "total_bursts_planned": 32,
+      "total_tasks_planned": 10,
+      "daily_log": [
+        {
+          "date": "2026-09-16",
+          "bursts_completed": 0.04,
+          "bursts_remaining": 31.96,
+          "tasks_completed": 0,
+          "tasks_remaining": 10,
+          "deep_work_minutes": 2,
+          "card_logs": [
+            {
+              "card_id": "TASK-006",
+              "title": "Task",
+              "minutes": 2,
+              "bursts": 0.04,
+              "timestamp": "2026-09-16T05:07:57.996Z"
+            }
+          ],
+          "notes": "Worked on [TASK-006] (2m)"
+        }
+      ]
+    },
+    {
+      "sprint_id": "sprint-02",
+      "name": "Sprint 02: New New Optimization Cycle",
+      "start_date": "2026-09-14",
+      "end_date": "2026-09-28",
+      "total_bursts_planned": 32,
+      "total_tasks_planned": 0,
+      "daily_log": [
+        {
+          "date": "2026-09-14",
+          "bursts_completed": 0.09,
+          "bursts_remaining": 31.91,
+          "tasks_completed": 0,
+          "tasks_remaining": 0,
+          "deep_work_minutes": 4,
+          "card_logs": [
+            {
+              "card_id": "TASK-004",
+              "title": "@orchestrator, do this for us",
+              "minutes": 4,
+              "bursts": 0.09,
+              "timestamp": "2026-09-14T03:16:58.232Z"
+            }
+          ],
+          "notes": "Worked on [TASK-004] (4m)"
+        }
+      ]
+    },
+    {
+      "sprint_id": "SPRINT-001",
+      "name": "Sprint 01: Core Routine & Focus Muscle",
+      "objective_ref": "SMART-001",
+      "milestone_ref": "MILE-001",
+      "start_date": "2026-09-14",
+      "end_date": "2026-09-28",
+      "total_bursts_planned": 32,
+      "total_tasks_planned": 14,
+      "retrospective": {
+        "what_went_well": "Solid adherence to 04:00 AM waking routines; morning burst output exceeded expectations.",
+        "what_to_improve": "Mid-afternoon fatigue leaks; need structured 15m active recovery break between bursts.",
+        "action_items": "Pre-configure workspace lighting and water bottles the night before."
+      },
+      "daily_log": [
+        {
+          "date": "2026-09-01",
+          "bursts_completed": 3,
+          "bursts_remaining": 29,
+          "tasks_completed": 1,
+          "tasks_remaining": 13,
+          "deep_work_minutes": 135,
+          "break_minutes": 30,
+          "reward_awarded": "Post-burst morning green tea",
+          "notes": "Sprint kickoff, waking routine established."
+        },
+        {
+          "date": "2026-09-02",
+          "bursts_completed": 4,
+          "bursts_remaining": 25,
+          "tasks_completed": 2,
+          "tasks_remaining": 11,
+          "deep_work_minutes": 180,
+          "break_minutes": 40,
+          "reward_awarded": "20-min reading walk",
+          "notes": "High willpower day; Completed task breakdown."
+        },
+        {
+          "date": "2026-09-03",
+          "bursts_completed": 3.5,
+          "bursts_remaining": 21.5,
+          "tasks_completed": 1,
+          "tasks_remaining": 10,
+          "deep_work_minutes": 157,
+          "break_minutes": 30,
+          "notes": "Steady progress on workspace setup."
+        },
+        {
+          "date": "2026-09-04",
+          "bursts_completed": 4,
+          "bursts_remaining": 17.5,
+          "tasks_completed": 2,
+          "tasks_remaining": 8,
+          "deep_work_minutes": 180,
+          "break_minutes": 45,
+          "reward_awarded": "Healthy lunch feast",
+          "notes": "Physical health muscle block executed at 12:00."
+        },
+        {
+          "date": "2026-09-05",
+          "bursts_completed": 2,
+          "bursts_remaining": 15.5,
+          "tasks_completed": 1,
+          "tasks_remaining": 7,
+          "deep_work_minutes": 90,
+          "break_minutes": 20,
+          "notes": "Weekend cadence; roadblocked evening burst analyzed in LSS."
+        },
+        {
+          "date": "2026-09-06",
+          "bursts_completed": 3,
+          "bursts_remaining": 12.5,
+          "tasks_completed": 1,
+          "tasks_remaining": 6,
+          "deep_work_minutes": 135,
+          "break_minutes": 30,
+          "reward_awarded": "Evening family dinner",
+          "notes": "Relationships optimization station block completed."
+        },
+        {
+          "date": "2026-09-07",
+          "bursts_completed": 3.5,
+          "bursts_remaining": 9,
+          "tasks_completed": 2,
+          "tasks_remaining": 4,
+          "deep_work_minutes": 157,
+          "break_minutes": 35,
+          "reward_awarded": "Milestone 01 achievement reward",
+          "notes": "Reached milestone: Station setup stabilized."
+        },
+        {
+          "date": "2026-09-08",
+          "bursts_completed": 2,
+          "bursts_remaining": 7,
+          "tasks_completed": 1,
+          "tasks_remaining": 3,
+          "deep_work_minutes": 90,
+          "break_minutes": 25,
+          "notes": "Mid-sprint burndown review and calibration."
+        },
+        {
+          "date": "2026-09-10",
+          "bursts_completed": 2,
+          "bursts_remaining": 5,
+          "tasks_completed": 0,
+          "tasks_remaining": 3,
+          "deep_work_minutes": 30,
+          "notes": "Logged focus burst from timer"
+        },
+        {
+          "date": "2026-09-13",
+          "bursts_completed": 0.02,
+          "bursts_remaining": 4.98,
+          "tasks_completed": 0,
+          "tasks_remaining": 3,
+          "deep_work_minutes": 1,
+          "card_logs": [
+            {
+              "card_id": "TASK-012",
+              "title": "New Focus Burst Task",
+              "minutes": 1,
+              "bursts": 0.02,
+              "timestamp": "2026-09-13T03:12:23.011Z"
+            }
+          ],
+          "notes": "Worked on [TASK-012] (1m)"
+        }
+      ]
+    }
+  ],
+  "focus_discipline_tracker": {
+    "total_bursts_all_time": 50.15,
+    "streak_days": 8,
+    "daily_target_bursts": 4,
+    "last_active_date": "2026-09-16"
+  },
+  "objectives_milestones": {
+    "reached": [
+      {
+        "id": "MILE-001",
+        "title": "Establish 4:00 AM Waking Routine & Workstation Priming",
+        "parent_objective": "SMART-001",
+        "completed_date": "2026-09-07",
+        "lss_post_analysis": {
+          "dmaic_notes": "Defined friction in waking sequence. Standardized hydration and immediate physical movement before screens.",
+          "lessons_learned": "Waking consistency depends 90% on evening shutoff habit at 21:30.",
+          "decision": "Proceed",
+          "reward": "Celebratory station equipment upgrade & sauna session"
+        }
+      }
+    ],
+    "surrendered": [
+      {
+        "card_id": "TASK-004",
+        "title": "Evening 2x Focus Burst Writing Routine (20:00 - 21:30)",
+        "date_logged": "2026-09-05",
+        "status_in_log": "Pivoted",
+        "problem_solving": {
+          "step_1_describe": {
+            "problem_definition": "Evening focus bursts collapsed 4 out of 5 days with cognitive fatigue.",
+            "is_what": "Evening sessions scheduled after 20:00 requiring creative writing.",
+            "is_not_what": "Morning sessions before 10:00 which maintained 100% completion.",
+            "timeline": "Broke down repeatedly between Sep 2 and Sep 5."
+          },
+          "step_2_identify_causes": {
+            "category_6m": "Man / Willpower",
+            "potential_causes": [
+              "Depleted glucose & cognitive endurance",
+              "Unplanned evening calls",
+              "Eye fatigue"
+            ]
+          },
+          "step_3_evaluate_facts": {
+            "contradiction_check": "Assumed willpower is infinite across 16 hours; biometric data proved heart rate variability dropped by 19:00."
+          },
+          "step_4_root_cause": "High-cognitive synthesis cannot be reliably performed when willpower energy is depleted at night.",
+          "step_5_corrective_action": {
+            "action_type": "Elimination",
+            "countermeasure": "Shift creative writing to 06:30 AM right after the waking routine. Dedicate evenings strictly to passive reading and wind-down.",
+            "error_proofing": "Block calendar automatically at 19:30 for wind-down."
+          },
+          "step_6_decision": "Pivot",
+          "spawned_card_id": "TASK-006",
+          "lessons_learned": "Never schedule high-intensity focus bursts in a depleted willpower window."
+        }
+      }
+    ]
+  }
+}

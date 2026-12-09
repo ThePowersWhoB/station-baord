@@ -1,0 +1,724 @@
+import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
+import {
+  Terminal,
+  Play,
+  Plus,
+  Pencil,
+  Trash2,
+  ChevronDown,
+  ChevronUp,
+  X,
+  Check,
+  Code2,
+  ExternalLink,
+  Copy,
+  AlertCircle,
+  Clock,
+  Sparkles,
+  Loader2,
+  ChevronLeft,
+  ChevronRight
+} from 'lucide-react';
+import { CustomScript, ScriptExecutionResult, ScriptRunnerType, ScriptExecutionMode } from '../types';
+import { apiRunScript, apiSaveCustomScripts } from '../utils/localWorkspaceStorage';
+
+interface CustomScriptsBarProps {
+  scripts: CustomScript[];
+  onUpdateScripts: (scripts: CustomScript[]) => void;
+  isExpanded?: boolean;
+  onToggleExpanded?: () => void;
+  connectedWorkspacePath?: string | null;
+}
+
+const RUNNER_METAS: Record<ScriptRunnerType, { label: string; badge: string; color: string; icon: string }> = {
+  powershell: { label: 'PowerShell', badge: 'PS', color: 'bg-blue-600 text-white', icon: '⚡' },
+  cmd: { label: 'CMD / Batch', badge: 'CMD', color: 'bg-neutral-700 text-white', icon: '⚙️' },
+  python: { label: 'Python', badge: 'PY', color: 'bg-amber-600 text-white', icon: '🐍' },
+  go: { label: 'Go', badge: 'GO', color: 'bg-cyan-600 text-white', icon: '🔷' },
+  bash: { label: 'Bash', badge: 'SH', color: 'bg-emerald-600 text-white', icon: '🐧' },
+  auto: { label: 'Auto-Detect', badge: 'AUTO', color: 'bg-purple-600 text-white', icon: '🔍' },
+};
+
+const SUGGESTED_EMOJIS = ['⚡', '🐍', '💻', '🔷', '🚀', '🐙', '🔨', '📦', '🧪', '🔄', '📁', '⚙️', '📊', '🌐'];
+
+export const CustomScriptsBar: React.FC<CustomScriptsBarProps> = ({
+  scripts,
+  onUpdateScripts,
+  isExpanded = true,
+  onToggleExpanded,
+  connectedWorkspacePath,
+}) => {
+  const [runningScriptId, setRunningScriptId] = useState<string | null>(null);
+  const [lastResult, setLastResult] = useState<ScriptExecutionResult | null>(null);
+  const [showResultModal, setShowResultModal] = useState<boolean>(false);
+  const [isEditorOpen, setIsEditorOpen] = useState<boolean>(false);
+  const [editingScript, setEditingScript] = useState<CustomScript | null>(null);
+
+  // Editor Form State
+  const [label, setLabel] = useState('');
+  const [command, setCommand] = useState('');
+  const [runner, setRunner] = useState<ScriptRunnerType>('auto');
+  const [icon, setIcon] = useState('⚡');
+  const [executionMode, setExecutionMode] = useState<ScriptExecutionMode>('background');
+  const [cwd, setCwd] = useState('');
+  const [description, setDescription] = useState('');
+  const [testRunning, setTestRunning] = useState(false);
+  const [copiedOutput, setCopiedOutput] = useState(false);
+
+  // Horizontal scroll controls for script buttons
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollState = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    updateScrollState();
+
+    const ro = new ResizeObserver(updateScrollState);
+    ro.observe(el);
+    el.addEventListener('scroll', updateScrollState, { passive: true });
+
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        el.scrollBy({ left: e.deltaY, behavior: 'auto' });
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+
+    return () => {
+      ro.disconnect();
+      el.removeEventListener('scroll', updateScrollState);
+      el.removeEventListener('wheel', onWheel);
+    };
+  }, [updateScrollState, isExpanded, scripts]);
+
+  const scroll = (dir: 'left' | 'right') => {
+    scrollRef.current?.scrollBy({ left: dir === 'left' ? -200 : 200, behavior: 'smooth' });
+  };
+
+
+  // Auto-detect runner when user types or pastes file path
+  const handleCommandChange = (newCmd: string) => {
+    setCommand(newCmd);
+    const clean = newCmd.replace(/["']/g, '').trim();
+    const firstToken = clean.split(/\s+/)[0];
+    const lower = firstToken.toLowerCase();
+
+    if (lower.endsWith('.bat') || lower.endsWith('.cmd')) {
+      setRunner('cmd');
+      if (icon === '⚡') setIcon('⚙️');
+    } else if (lower.endsWith('.ps1')) {
+      setRunner('powershell');
+      if (icon === '⚙️') setIcon('⚡');
+    } else if (lower.endsWith('.py')) {
+      setRunner('python');
+      if (icon === '⚡' || icon === '⚙️') setIcon('🐍');
+    } else if (lower.endsWith('.go')) {
+      setRunner('go');
+      if (icon === '⚡' || icon === '⚙️') setIcon('🔷');
+    } else if (lower.endsWith('.sh')) {
+      setRunner('bash');
+      if (icon === '⚡' || icon === '⚙️') setIcon('🐧');
+    }
+  };
+
+  const handleOpenEditor = (script?: CustomScript) => {
+    if (script) {
+      setEditingScript(script);
+      setLabel(script.label);
+      setCommand(script.command);
+      setRunner(script.runner || 'auto');
+      setIcon(script.icon || '⚡');
+      setExecutionMode(script.executionMode || 'background');
+      setCwd(script.cwd || '');
+      setDescription(script.description || '');
+    } else {
+      setEditingScript(null);
+      setLabel('');
+      setCommand('');
+      setRunner('auto');
+      setIcon('⚡');
+      setExecutionMode('background');
+      setCwd('');
+      setDescription('');
+    }
+    setIsEditorOpen(true);
+  };
+
+  const handleSaveScript = async () => {
+    if (!label.trim() || !command.trim()) return;
+
+    const newScript: CustomScript = {
+      id: editingScript?.id || `script-${Date.now()}`,
+      label: label.trim(),
+      command: command.trim(),
+      runner,
+      icon: icon.trim() || '⚡',
+      executionMode,
+      cwd: cwd.trim() || undefined,
+      description: description.trim() || undefined,
+    };
+
+    let updatedList: CustomScript[];
+    if (editingScript) {
+      updatedList = scripts.map(s => (s.id === editingScript.id ? newScript : s));
+    } else {
+      updatedList = [...scripts, newScript];
+    }
+
+    onUpdateScripts(updatedList);
+    await apiSaveCustomScripts(updatedList);
+    setIsEditorOpen(false);
+  };
+
+  const handleDeleteScript = async (id: string) => {
+    const updatedList = scripts.filter(s => s.id !== id);
+    onUpdateScripts(updatedList);
+    await apiSaveCustomScripts(updatedList);
+    setIsEditorOpen(false);
+  };
+
+  const handleRunScript = async (script: CustomScript) => {
+    setRunningScriptId(script.id);
+    try {
+      const res = await apiRunScript({
+        command: script.command,
+        runner: script.runner,
+        executionMode: script.executionMode,
+        cwd: script.cwd,
+      });
+      setLastResult(res);
+      if (script.executionMode === 'background' || !res.success) {
+        setShowResultModal(true);
+      }
+    } catch (err: any) {
+      setLastResult({
+        success: false,
+        command: script.command,
+        runner: script.runner,
+        resolvedRunner: script.runner,
+        exitCode: 1,
+        stdout: '',
+        stderr: err?.message || 'Execution failed',
+        durationMs: 0,
+        mode: script.executionMode || 'background',
+      });
+      setShowResultModal(true);
+    } finally {
+      setRunningScriptId(null);
+    }
+  };
+
+  const handleTestRunInEditor = async () => {
+    if (!command.trim()) return;
+    setTestRunning(true);
+    try {
+      const res = await apiRunScript({
+        command: command.trim(),
+        runner,
+        executionMode,
+        cwd: cwd.trim() || undefined,
+      });
+      setLastResult(res);
+      setShowResultModal(true);
+    } catch (err: any) {
+      alert('Execution test failed: ' + err.message);
+    } finally {
+      setTestRunning(false);
+    }
+  };
+
+  const copyResultOutput = () => {
+    if (!lastResult) return;
+    const text = `=== Command: ${lastResult.command} ===\nExit Code: ${lastResult.exitCode} (${lastResult.durationMs}ms)\n\nSTDOUT:\n${lastResult.stdout}\n\nSTDERR:\n${lastResult.stderr}`;
+    navigator.clipboard.writeText(text);
+    setCopiedOutput(true);
+    setTimeout(() => setCopiedOutput(false), 2000);
+  };
+
+  return (
+    <div className="w-full text-xs font-sans">
+      {/* 1. Bar Header & Collapse Toggle */}
+      <div className="flex items-center justify-between gap-2 py-0.5">
+        <button
+          type="button"
+          onClick={onToggleExpanded}
+          className="flex items-center gap-1.5 text-xs font-bold text-[#37352f] dark:text-[#e6e6e5] hover:opacity-80 transition-opacity focus:outline-none group cursor-pointer shrink-0"
+          title={isExpanded ? "Click to collapse Scripts" : "Click to expand Scripts"}
+        >
+          <div className="w-4 h-4 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 flex items-center justify-center text-[10px] font-mono">
+            ⚡
+          </div>
+          <span>Scripts</span>
+          <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-purple-100/70 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">
+            {scripts.length}
+          </span>
+          {isExpanded ? (
+            <ChevronUp className="w-3.5 h-3.5 text-[#787774] group-hover:-translate-y-0.5 transition-transform" />
+          ) : (
+            <ChevronDown className="w-3.5 h-3.5 text-[#787774] group-hover:translate-y-0.5 transition-transform" />
+          )}
+        </button>
+
+        <div className="flex items-center gap-1.5">
+          {isExpanded && (
+            <button
+              type="button"
+              onClick={() => handleOpenEditor()}
+              className="px-2 py-0.5 rounded-lg border border-purple-200 dark:border-purple-800/80 bg-purple-50 dark:bg-purple-950/30 hover:bg-purple-100 text-purple-700 dark:text-purple-300 text-[11px] font-semibold flex items-center gap-1 shadow-2xs transition-colors"
+              title="Add a custom command or script button (PowerShell, CMD, Python, Go, Bash)"
+            >
+              <Plus className="w-3 h-3" />
+              <span>Add Script</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* 2. Collapsible Strip of Script Buttons (Horizontally Scrollable) */}
+      {isExpanded && (
+        <div className="mt-1.5 pt-1 border-t border-[#e3e2e0]/60 dark:border-[#2a2a2a] relative flex items-center">
+          {canScrollLeft && (
+            <button
+              onClick={() => scroll('left')}
+              className="flex-shrink-0 z-10 flex items-center justify-center w-5 h-5 rounded-full bg-white dark:bg-[#202020] border border-[#e3e2e0] dark:border-[#2e2e2e] shadow-sm text-[#787774] hover:text-[#37352f] dark:hover:text-white transition-all mr-1"
+              title="Scroll left"
+            >
+              <ChevronLeft className="w-3 h-3" />
+            </button>
+          )}
+
+          <div
+            ref={scrollRef}
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1 py-0.5"
+          >
+            {scripts.length === 0 ? (
+              <div className="w-full py-2 px-3 text-center rounded-xl bg-purple-50/40 dark:bg-purple-950/20 border border-dashed border-purple-200 dark:border-purple-900/40 text-purple-900/70 dark:text-purple-300/70 flex items-center justify-between">
+                <span>No custom scripts added yet. Create one to run PowerShell, CMD, Python, or Go with 1 click!</span>
+                <button
+                  type="button"
+                  onClick={() => handleOpenEditor()}
+                  className="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold"
+                >
+                  + Add First Script
+                </button>
+              </div>
+            ) : (
+              scripts.map((script) => {
+                const meta = RUNNER_METAS[script.runner || 'auto'];
+                const isRunning = runningScriptId === script.id;
+
+                return (
+                  <div
+                    key={script.id}
+                    className="group relative inline-flex items-center rounded-xl border border-[#e3e2e0] dark:border-[#333] bg-white dark:bg-[#1e1e1e] hover:border-purple-400 dark:hover:border-purple-600 shadow-2xs hover:shadow-xs transition-all overflow-hidden shrink-0"
+                  >
+                    {/* Main Trigger Action Button */}
+                    <button
+                      type="button"
+                      onClick={() => handleRunScript(script)}
+                      disabled={isRunning}
+                      className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#37352f] dark:text-[#e6e6e5] hover:bg-purple-50/60 dark:hover:bg-purple-950/30 transition-colors focus:outline-none"
+                      title={`${script.description || script.command} (${meta.label} • ${script.executionMode === 'window' ? 'Dedicated Window' : 'Background'})`}
+                    >
+                      {isRunning ? (
+                        <Loader2 className="w-3.5 h-3.5 text-purple-600 animate-spin" />
+                      ) : (
+                        <span className="text-sm select-none">{script.icon || meta.icon}</span>
+                      )}
+                      <span>{script.label}</span>
+
+                      <span
+                        className={`ml-1 px-1 py-0.2 rounded text-[9px] font-mono uppercase font-bold ${meta.color}`}
+                      >
+                        {meta.badge}
+                      </span>
+
+                      {script.executionMode === 'window' && (
+                        <span className="text-[10px] text-[#787774]" title="Opens interactive window">
+                          🪟
+                        </span>
+                      )}
+                    </button>
+
+                    {/* Edit Pencil on Hover */}
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEditor(script)}
+                      className="opacity-0 group-hover:opacity-100 px-1.5 py-1.5 text-[#787774] hover:text-purple-600 dark:hover:text-purple-400 border-l border-[#e3e2e0] dark:border-[#333] transition-opacity"
+                      title="Edit script configuration"
+                    >
+                      <Pencil className="w-3 h-3" />
+                    </button>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {canScrollRight && (
+            <button
+              onClick={() => scroll('right')}
+              className="flex-shrink-0 z-10 flex items-center justify-center w-5 h-5 rounded-full bg-white dark:bg-[#202020] border border-[#e3e2e0] dark:border-[#2e2e2e] shadow-sm text-[#787774] hover:text-[#37352f] dark:hover:text-white transition-all ml-1"
+              title="Scroll right"
+            >
+              <ChevronRight className="w-3 h-3" />
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* 3. SCRIPT EDITOR MODAL */}
+      {isEditorOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-[100] animate-fadeIn"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsEditorOpen(false);
+          }}
+        >
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#e3e2e0] dark:border-[#2e2e2e] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            {/* Header */}
+            <div className="px-5 py-3.5 bg-[#fafaf9] dark:bg-[#181818] border-b border-[#e3e2e0] dark:border-[#2e2e2e] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 flex items-center justify-center text-base">
+                  {icon || '⚡'}
+                </div>
+                <h3 className="text-sm font-bold text-[#37352f] dark:text-[#e6e6e5]">
+                  {editingScript ? 'Edit Script Button' : 'Add Custom Script Button'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsEditorOpen(false)}
+                className="text-[#787774] hover:text-[#37352f] dark:hover:text-white"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="p-5 space-y-4 overflow-y-auto flex-1 text-xs">
+              {/* Button Label & Emoji Icon */}
+              <div className="grid grid-cols-4 gap-3">
+                <div className="col-span-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#787774] dark:text-[#9b9a97] mb-1">
+                    Icon
+                  </label>
+                  <input
+                    type="text"
+                    value={icon}
+                    onChange={(e) => setIcon(e.target.value)}
+                    className="w-full text-center py-1.5 text-base rounded-xl border border-[#e3e2e0] dark:border-[#333] bg-[#fafaf9] dark:bg-[#181818]"
+                    maxLength={2}
+                  />
+                </div>
+                <div className="col-span-3">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#787774] dark:text-[#9b9a97] mb-1">
+                    Button Label *
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Run Tests / Deploy Nanobot / Start Hub"
+                    value={label}
+                    onChange={(e) => setLabel(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-[#e3e2e0] dark:border-[#333] bg-[#fafaf9] dark:bg-[#181818] font-semibold text-[#37352f] dark:text-[#e6e6e5]"
+                  />
+                </div>
+              </div>
+
+              {/* Quick Icon Selector */}
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[10px] text-[#787774]">Preset:</span>
+                {SUGGESTED_EMOJIS.map((em) => (
+                  <button
+                    key={em}
+                    type="button"
+                    onClick={() => setIcon(em)}
+                    className={`w-6 h-6 rounded flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-neutral-800 text-sm ${
+                      icon === em ? 'ring-2 ring-purple-500' : ''
+                    }`}
+                  >
+                    {em}
+                  </button>
+                ))}
+              </div>
+
+              {/* Runner Selector & Auto-Detection */}
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#787774] dark:text-[#9b9a97] mb-1">
+                  Shell / Runner Runtime
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {(Object.keys(RUNNER_METAS) as ScriptRunnerType[]).map((r) => {
+                    const m = RUNNER_METAS[r];
+                    const isSelected = runner === r;
+                    return (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => setRunner(r)}
+                        className={`p-2 rounded-xl border text-left flex items-center gap-2 transition-all ${
+                          isSelected
+                            ? 'border-purple-600 bg-purple-50 dark:bg-purple-950/40 text-purple-900 dark:text-purple-200 ring-1 ring-purple-600'
+                            : 'border-[#e3e2e0] dark:border-[#333] hover:bg-neutral-50 dark:hover:bg-neutral-800'
+                        }`}
+                      >
+                        <span className="text-base">{m.icon}</span>
+                        <div>
+                          <div className="font-bold text-[11px]">{m.label}</div>
+                          <div className="text-[9px] text-[#787774]">{m.badge}</div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Command or File Link Input */}
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#787774] dark:text-[#9b9a97]">
+                    Command Line or Script File Path *
+                  </label>
+                  <span className="text-[10px] text-purple-600 dark:text-purple-400 font-mono">
+                    Auto-detects .bat, .py, .ps1, .go, .sh
+                  </span>
+                </div>
+                <textarea
+                  rows={3}
+                  value={command}
+                  onChange={(e) => handleCommandChange(e.target.value)}
+                  placeholder="e.g. npm test or python station-hub.py start or C:\scripts\my_job.bat"
+                  className="w-full px-3 py-2 rounded-xl border border-[#e3e2e0] dark:border-[#333] bg-[#fafaf9] dark:bg-[#181818] font-mono text-xs text-[#37352f] dark:text-[#e6e6e5]"
+                />
+              </div>
+
+              {/* Execution Mode (Window vs Background) */}
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#787774] dark:text-[#9b9a97] mb-1">
+                  Execution Mode
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <label
+                    className={`p-2.5 rounded-xl border cursor-pointer flex items-start gap-2 ${
+                      executionMode === 'background'
+                        ? 'border-purple-600 bg-purple-50/60 dark:bg-purple-950/30 text-purple-950 dark:text-purple-200'
+                        : 'border-[#e3e2e0] dark:border-[#333]'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="execMode"
+                      checked={executionMode === 'background'}
+                      onChange={() => setExecutionMode('background')}
+                      className="mt-0.5"
+                    />
+                    <div>
+                      <div className="font-bold text-xs flex items-center gap-1">
+                        <span>⚡ Background Execution</span>
+                      </div>
+                      <p className="text-[10px] text-[#787774] dark:text-[#9b9a97] mt-0.5">
+                        Runs quietly and displays output/exit code in a toast notification.
+                      </p>
+                    </div>
+                  </label>
+
+                  <label
+                    className={`p-2.5 rounded-xl border cursor-pointer flex items-start gap-2 ${
+                      executionMode === 'window'
+                        ? 'border-purple-600 bg-purple-50/60 dark:bg-purple-950/30 text-purple-950 dark:text-purple-200'
+                        : 'border-[#e3e2e0] dark:border-[#333]'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="execMode"
+                      checked={executionMode === 'window'}
+                      onChange={() => setExecutionMode('window')}
+                      className="mt-0.5"
+                    />
+                    <div>
+                      <div className="font-bold text-xs flex items-center gap-1">
+                        <span>🪟 Dedicated Window</span>
+                      </div>
+                      <p className="text-[10px] text-[#787774] dark:text-[#9b9a97] mt-0.5">
+                        Spawns an interactive PowerShell/CMD console window for CLI interaction.
+                      </p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              {/* Working Directory (Optional) */}
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#787774] dark:text-[#9b9a97] mb-1">
+                  Working Directory (Optional)
+                </label>
+                <input
+                  type="text"
+                  placeholder={`Default: ${connectedWorkspacePath || 'Active workspace directory'}`}
+                  value={cwd}
+                  onChange={(e) => setCwd(e.target.value)}
+                  className="w-full px-3 py-1.5 rounded-xl border border-[#e3e2e0] dark:border-[#333] bg-[#fafaf9] dark:bg-[#181818] font-mono text-[11px]"
+                />
+              </div>
+
+              {/* Description (Optional) */}
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#787774] dark:text-[#9b9a97] mb-1">
+                  Description / Tooltip (Optional)
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Builds TypeScript bundle and runs lint checks"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  className="w-full px-3 py-1.5 rounded-xl border border-[#e3e2e0] dark:border-[#333] bg-[#fafaf9] dark:bg-[#181818] text-xs"
+                />
+              </div>
+            </div>
+
+            {/* Footer Actions */}
+            <div className="px-5 py-3 bg-[#fafaf9] dark:bg-[#181818] border-t border-[#e3e2e0] dark:border-[#2e2e2e] flex items-center justify-between">
+              <div>
+                {editingScript && (
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteScript(editingScript.id)}
+                    className="px-3 py-1.5 rounded-xl text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 font-semibold text-xs transition-colors"
+                  >
+                    Delete Script
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleTestRunInEditor}
+                  disabled={testRunning || !command.trim()}
+                  className="px-3 py-1.5 rounded-xl border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                  title="Run command right now to verify output"
+                >
+                  {testRunning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
+                  <span>Test Run</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleSaveScript}
+                  disabled={!label.trim() || !command.trim()}
+                  className="px-4 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-xs transition-colors"
+                >
+                  Save Button
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 4. SCRIPT EXECUTION RESULT MODAL / VIEWER */}
+      {showResultModal && lastResult && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-[110] animate-fadeIn"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowResultModal(false);
+          }}
+        >
+          <div className="bg-white dark:bg-[#191919] border border-[#e3e2e0] dark:border-[#2e2e2e] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div className="px-5 py-3.5 bg-[#fafaf9] dark:bg-[#151515] border-b border-[#e3e2e0] dark:border-[#2e2e2e] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold ${
+                    lastResult.success
+                      ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300'
+                  }`}
+                >
+                  {lastResult.success ? '✓' : '!'}
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-[#37352f] dark:text-[#e6e6e5]">
+                    {lastResult.success ? 'Script Executed Successfully' : 'Script Failed with Non-Zero Exit Code'}
+                  </h4>
+                  <p className="text-[10px] text-[#787774] font-mono">
+                    Exit code: {lastResult.exitCode} • Duration: {lastResult.durationMs}ms • Runner: {lastResult.runner}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={copyResultOutput}
+                  className="px-2.5 py-1 rounded-lg border border-[#e3e2e0] dark:border-[#333] hover:bg-neutral-100 dark:hover:bg-neutral-800 text-[11px] font-semibold flex items-center gap-1"
+                >
+                  {copiedOutput ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedOutput ? 'Copied' : 'Copy Output'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowResultModal(false)}
+                  className="text-[#787774] hover:text-[#37352f] dark:hover:text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Terminal Output Viewer */}
+            <div className="p-4 overflow-y-auto flex-1 bg-black text-neutral-200 font-mono text-xs space-y-3 select-text">
+              <div>
+                <span className="text-neutral-500">$ {lastResult.command}</span>
+              </div>
+
+              {lastResult.stdout && (
+                <div>
+                  <div className="text-[10px] text-emerald-400 font-bold uppercase mb-1">Output (stdout):</div>
+                  <pre className="whitespace-pre-wrap leading-relaxed text-emerald-300/90 text-[11px]">
+                    {lastResult.stdout}
+                  </pre>
+                </div>
+              )}
+
+              {lastResult.stderr && (
+                <div>
+                  <div className="text-[10px] text-red-400 font-bold uppercase mb-1">Errors / Warnings (stderr):</div>
+                  <pre className="whitespace-pre-wrap leading-relaxed text-red-300 text-[11px]">
+                    {lastResult.stderr}
+                  </pre>
+                </div>
+              )}
+
+              {!lastResult.stdout && !lastResult.stderr && (
+                <div className="text-neutral-500 italic">
+                  Command executed with no terminal output.
+                </div>
+              )}
+            </div>
+
+            <div className="px-5 py-2.5 bg-[#fafaf9] dark:bg-[#151515] border-t border-[#e3e2e0] dark:border-[#2e2e2e] flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShowResultModal(false)}
+                className="px-4 py-1.5 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-semibold"
+              >
+                Close Output
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

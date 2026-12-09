@@ -1,0 +1,56 @@
+[
+  {
+    "id": "script-start-hub",
+    "label": "Start Station Hub",
+    "command": "python station-hub.py start",
+    "runner": "python",
+    "icon": "🚀",
+    "executionMode": "window",
+    "description": "Launch Station Hub dev server in dedicated window"
+  },
+  {
+    "id": "script-git-status",
+    "label": "Git Status",
+    "command": "git status",
+    "runner": "cmd",
+    "icon": "🐙",
+    "executionMode": "background",
+    "description": "Check modified and untracked repository files"
+  },
+  {
+    "id": "script-list-quicklinks",
+    "label": "List Quicklinks",
+    "command": "node scripts/station-hub.mjs list",
+    "runner": "cmd",
+    "icon": "🔗",
+    "executionMode": "background",
+    "description": "List bookmarked tools via Station Hub CLI"
+  },
+  {
+    "id": "script-upcoming-events",
+    "label": "Upcoming Routines",
+    "command": "node scripts/events.mjs upcoming --hours 24",
+    "runner": "cmd",
+    "icon": "📅",
+    "executionMode": "background",
+    "description": "Check next 24h of scheduled timeblocks"
+  },
+  {
+    "id": "script-powershell-cli",
+    "label": "Open PowerShell",
+    "command": "powershell",
+    "runner": "powershell",
+    "icon": "💻",
+    "executionMode": "window",
+    "description": "Launch interactive PowerShell terminal at workspace root"
+  },
+  {
+    "id": "script-1789516792190",
+    "label": "Start Unimind",
+    "command": ".\\start.bat",
+    "runner": "cmd",
+    "category": "file",
+    "icon": "⚡",
+    "executionMode": "background"
+  }
+]

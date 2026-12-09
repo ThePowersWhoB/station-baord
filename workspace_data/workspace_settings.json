@@ -1,0 +1,11 @@
+{
+  "name": "The Lifestyle & Career Optimization Station",
+  "description": "16-Column Kanban • Google Cal Timeblocks • Burndown Velocity • D-I-E-S-C",
+  "color": "#e05353",
+  "emoji": "🔴",
+  "badgeBg": "bg-red-500/10",
+  "badgeText": "text-red-600 dark:text-red-400",
+  "theme": "light",
+  "version": "1.0.0",
+  "updatedAt": "2026-09-09T15:02:18.529Z"
+}

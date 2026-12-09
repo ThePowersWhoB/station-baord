@@ -1,0 +1,37 @@
+{
+  "mode": "persistent",
+  "token": "",
+  "vanityName": "",
+  "basicAuthEnabled": true,
+  "basicAuthUser": "station",
+  "basicAuthPass": "",
+  "targetServices": [
+    {
+      "id": "station-hub",
+      "label": "Station Hub UI",
+      "port": 3000,
+      "enabled": true,
+      "isStationHub": true,
+      "isRootFallback": true,
+      "subdirectory": "stationhub",
+      "description": "Primary Kanban board & optimization stations"
+    },
+    {
+      "id": "n8n",
+      "label": "n8n Automation Engine",
+      "port": 5678,
+      "enabled": false,
+      "subdirectory": "n8n",
+      "description": "Universal workflow automation and webhook engine"
+    },
+    {
+      "id": "api",
+      "label": "Python / Backend API",
+      "port": 8000,
+      "enabled": false,
+      "subdirectory": "api",
+      "description": "Local FastAPI / Flask / Python script runner"
+    }
+  ],
+  "autoStartWithStation": false
+}

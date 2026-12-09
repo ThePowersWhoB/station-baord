@@ -1,0 +1,919 @@
+[
+  {
+    "id": "GCAL-PHYS-001",
+    "title": "DOJO TIME (KYOKUSHIN, MUI THAI, BJJ)",
+    "calendarStation": "1.2 Physical Health Muscle Optimization Station",
+    "startTime": "17:00",
+    "endTime": "17:45",
+    "daysOfWeek": [
+      1,
+      2,
+      4
+    ],
+    "recurrenceLabel": "Weekly on Monday, Tuesday, Thursday",
+    "description": "Martial arts discipline: Kyokushin karate striking, Muay Thai clinching, and BJJ ground grappling.\nhttps://trello.com/b/mfGf9YjP/12-physical-health-muscle-optimization-station",
+    "linkedWorkspaceUrl": "https://trello.com/b/mfGf9YjP/12-physical-health-muscle-optimization-station",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#10b981",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-PHYS-002",
+    "title": "DOJO TIME (KYOKUSHIN, MUI THAI, BJJ) - Session 2",
+    "calendarStation": "1.2 Physical Health Muscle Optimization Station",
+    "startTime": "18:00",
+    "endTime": "18:45",
+    "daysOfWeek": [
+      1,
+      2,
+      4
+    ],
+    "recurrenceLabel": "Weekly on Monday, Tuesday, Thursday",
+    "description": "Martial arts conditioning and sparring rounds.",
+    "linkedWorkspaceUrl": "https://trello.com/b/mfGf9YjP/12-physical-health-muscle-optimization-station",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#10b981",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-PHYS-003",
+    "title": "SWIMMING",
+    "calendarStation": "1.2 Physical Health Muscle Optimization Station",
+    "startTime": "07:00",
+    "endTime": "07:45",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on weekdays (Mon-Fri)",
+    "description": "Morning cardiovascular conditioning, pulmonary capacity, and active recovery laps.",
+    "notifications": [
+      "10 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#10b981",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-PHYS-004",
+    "title": "AT HOME GYM ROUTINE",
+    "calendarStation": "1.2 Physical Health Muscle Optimization Station",
+    "startTime": "05:00",
+    "endTime": "05:45",
+    "daysOfWeek": [
+      1,
+      3,
+      4
+    ],
+    "recurrenceLabel": "Weekly on Monday, Wednesday, Thursday",
+    "description": "Strength hypertrophy, calisthenics, core stability, and functional range mobility.",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#10b981",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-PHYS-005",
+    "title": "SEXUAL HEALTH OPTIMISATION",
+    "calendarStation": "1.2 Physical Health Muscle Optimization Station",
+    "startTime": "12:00",
+    "endTime": "12:45",
+    "daysOfWeek": [
+      6
+    ],
+    "recurrenceLabel": "Weekly on Saturday",
+    "description": "Sexual vitality, pelvic floor health, vitality habits, and endocrine optimization.",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#10b981",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-PHYS-006",
+    "title": "SEXUAL HEALTH OPTIMISATION (Mid-week)",
+    "calendarStation": "1.2 Physical Health Muscle Optimization Station",
+    "startTime": "21:00",
+    "endTime": "21:45",
+    "daysOfWeek": [
+      1,
+      3
+    ],
+    "recurrenceLabel": "Weekly on Monday, Wednesday",
+    "description": "Vitality protocol and hormonal recovery routines.",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#10b981",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-PHYS-007",
+    "title": "NUTRITIONAL HEALTH OPTIMISATION",
+    "calendarStation": "1.2 Physical Health Muscle Optimization Station",
+    "startTime": "07:00",
+    "endTime": "07:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Nutritional audit, weekly meal plan calibration, macro-micronutrient balance, and hydration review.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#10b981",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-PHYS-008",
+    "title": "PHYSICAL HEALTH SPRINT PLANNING & REVIEW",
+    "calendarStation": "1.2 Physical Health Muscle Optimization Station",
+    "startTime": "17:00",
+    "endTime": "17:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Review physical health velocity, weight/fitness metric burndown, and plan next sprint fitness blocks.",
+    "notifications": [
+      "10 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#10b981",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-PHYS-009",
+    "title": "DAILY SCRUM MEETING (Physical Health)",
+    "calendarStation": "1.2 Physical Health Muscle Optimization Station",
+    "startTime": "18:45",
+    "endTime": "19:00",
+    "daysOfWeek": [
+      1,
+      2,
+      4
+    ],
+    "recurrenceLabel": "Weekly on Monday, Tuesday, Thursday",
+    "description": "Post-workout physical check, hydration replenishment, and next day athletic staging.",
+    "notifications": [
+      "5 minutes before"
+    ],
+    "color": "#10b981",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-001",
+    "title": "CAREER DAY PREP",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "06:00",
+    "endTime": "06:45",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on weekdays (Mon-Fri)",
+    "description": "Daily career alignment, professional communications review, top 3 objectives prioritization.",
+    "linkedWorkspaceUrl": "https://trello.com/b/29Rdjh2S/1-lifestyle-career-optimization-station",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#3b82f6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-002",
+    "title": "SPRINT PLANNING (Block 1)",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "08:00",
+    "endTime": "08:45",
+    "daysOfWeek": [
+      1
+    ],
+    "recurrenceLabel": "Weekly on Monday",
+    "description": "Sprint planning block 1: Review backlog, prioritize high-leverage milestones for the active cycle.",
+    "linkedCardId": "TASK-002",
+    "linkedWorkspaceUrl": "https://trello.com/b/2cjJIYCz/1-my-lifestyle-career-optimization-station",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#3b82f6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-003",
+    "title": "SPRINT PLANNING (Block 2)",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "09:00",
+    "endTime": "09:45",
+    "daysOfWeek": [
+      1
+    ],
+    "recurrenceLabel": "Weekly on Monday",
+    "description": "Sprint planning block 2: Break down commitments into 45-minute focus burst units and burndown target.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#3b82f6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-004",
+    "title": "SPRINT FOCUS BURST 1",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "08:00",
+    "endTime": "08:45",
+    "daysOfWeek": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on Tue, Wed, Thu, Fri",
+    "description": "First 45-minute unbroken deep work block on top priority sprint backlog card.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#1d4ed8",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-005",
+    "title": "SPRINT FOCUS BURST 2",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "09:00",
+    "endTime": "09:45",
+    "daysOfWeek": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on Tue, Wed, Thu, Fri",
+    "description": "Second deep work sprint burst on high-impact milestone task.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#1d4ed8",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-006",
+    "title": "SPRINT FOCUS BURST 3",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "10:00",
+    "endTime": "10:45",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "recurrenceLabel": "Weekly on Mon, Tue, Wed, Thu",
+    "description": "Third deep work focus burst block.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#1d4ed8",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-007",
+    "title": "SPRINT REVIEW (Focus Burst 3)",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "10:00",
+    "endTime": "10:45",
+    "daysOfWeek": [
+      5
+    ],
+    "recurrenceLabel": "Weekly on Friday",
+    "description": "Sprint review: Demo completed cards, calculate focus bursts actual vs projected, inspect deliverables.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "10 minutes before"
+    ],
+    "color": "#3b82f6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-008",
+    "title": "SPRINT FOCUS BURST 4",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "11:00",
+    "endTime": "11:45",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on weekdays (Mon-Fri)",
+    "description": "Core deep work execution: 45-minute unbroken focus burst on top priority sprint task.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#1d4ed8",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-009",
+    "title": "SPRINT FOCUS BURST 5",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "13:00",
+    "endTime": "13:45",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "recurrenceLabel": "Weekly on Mon, Tue, Wed, Thu",
+    "description": "Afternoon deep work sprint burst 5.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#1d4ed8",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-010",
+    "title": "SPRINT RETROSPECTIVE (Focus Burst 5)",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "13:00",
+    "endTime": "13:45",
+    "daysOfWeek": [
+      5
+    ],
+    "recurrenceLabel": "Weekly on Friday",
+    "description": "Sprint retrospective: Continuous improvement, Kaizen flow analysis, lead time & cycle time review.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "10 minutes before"
+    ],
+    "color": "#3b82f6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-011",
+    "title": "SPRINT FOCUS BURST 6",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "14:00",
+    "endTime": "14:45",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on weekdays (Mon-Fri)",
+    "description": "Afternoon deep work sprint burst 6: Execution and technical review.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#1d4ed8",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-012",
+    "title": "SPRINT FOCUS BURST 7",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "15:00",
+    "endTime": "15:45",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on weekdays (Mon-Fri)",
+    "description": "Late afternoon deep work burst: Finalize deliverable increments and commit artifacts.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#1d4ed8",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-013",
+    "title": "FOCUS BURST 8",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "16:00",
+    "endTime": "16:45",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on weekdays (Mon-Fri)",
+    "description": "Daily wrap-up focus burst: Complete remaining subtasks, update Kanban cards, log burndown.",
+    "linkedCardId": "TASK-002",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#1d4ed8",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-014",
+    "title": "PERSONAL BRAND CONTENT WRITING, PRODUCTION & SCHEDULING",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "19:00",
+    "endTime": "19:45",
+    "daysOfWeek": [
+      5
+    ],
+    "recurrenceLabel": "Weekly on Friday",
+    "description": "Drafting high-value professional articles, thought leadership, and multimedia assets.",
+    "linkedWorkspaceUrl": "https://trello.com/b/29Rdjh2S/1-lifestyle-career-optimization-station",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#3b82f6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-CAREER-015",
+    "title": "PERSONAL BRAND FUNNEL OPTIMIZATION",
+    "calendarStation": "1 Lifestyle & Career Optimization Station",
+    "startTime": "12:00",
+    "endTime": "12:45",
+    "daysOfWeek": [
+      5
+    ],
+    "recurrenceLabel": "Weekly on Friday",
+    "description": "Conversion funnel audit, landing pages, lead capture mechanisms, and audience acquisition metrics.",
+    "linkedWorkspaceUrl": "https://trello.com/b/29Rdjh2S/1-lifestyle-career-optimization-station",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#3b82f6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-MENT-001",
+    "title": "WAKING ROUTINE",
+    "calendarStation": "1.1 Mental & Spiritual Wealth Muscle Optimization Station",
+    "startTime": "04:00",
+    "endTime": "04:45",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on weekdays (Mon-Fri)",
+    "description": "Morning calibration, hydration, light movement, journaling, and mental priming.\nhttps://trello.com/c/DPn1C5E0/28-1-waking-routine",
+    "linkedCardId": "TASK-001",
+    "linkedWorkspaceUrl": "https://trello.com/c/DPn1C5E0/28-1-waking-routine",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#eab308",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-MENT-002",
+    "title": "SLEEPING ROUTINE",
+    "calendarStation": "1.1 Mental & Spiritual Wealth Muscle Optimization Station",
+    "startTime": "22:00",
+    "endTime": "22:45",
+    "daysOfWeek": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "recurrenceLabel": "Every Day",
+    "description": "Wind-down protocol, digital shutdown, reading, gratitude log, and deep restorative sleep preparation.",
+    "linkedWorkspaceUrl": "https://trello.com/b/FH9ynmj8/mental-spiritual-wealth-muscle-optimization-station",
+    "notifications": [
+      "10 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#eab308",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-MENT-003",
+    "title": "DISCIPLINE MUSCLE MEDITATION SESSION",
+    "calendarStation": "1.1 Mental & Spiritual Wealth Muscle Optimization Station",
+    "startTime": "07:00",
+    "endTime": "07:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Deep mindfulness, breath control, cognitive stillness, and discipline muscle consolidation.",
+    "notifications": [
+      "10 minutes before"
+    ],
+    "color": "#eab308",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-MENT-004",
+    "title": "ECOMACHEAN DAY PREP",
+    "calendarStation": "1.1 Mental & Spiritual Wealth Muscle Optimization Station",
+    "startTime": "08:00",
+    "endTime": "08:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Spiritual weekly orientation, values alignment, and intentional lifestyle architecture.",
+    "notifications": [
+      "10 minutes before"
+    ],
+    "color": "#eab308",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-MENT-005",
+    "title": "TOASTMASTERS INTERNATIONAL TRAINING",
+    "calendarStation": "1.1 Mental & Spiritual Wealth Muscle Optimization Station",
+    "startTime": "09:00",
+    "endTime": "09:45",
+    "daysOfWeek": [
+      6
+    ],
+    "recurrenceLabel": "Weekly on Saturday",
+    "description": "Public speaking, communication mastery, impromptu thinking, and leadership practice.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#eab308",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-MENT-006",
+    "title": "DAILY SCRUM MEETING (Morning)",
+    "calendarStation": "1.1 Mental & Spiritual Wealth Muscle Optimization Station",
+    "startTime": "10:45",
+    "endTime": "11:00",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on weekdays (Mon-Fri)",
+    "description": "Mindset check, impediment clearing, and morning velocity calibration.",
+    "notifications": [
+      "5 minutes before"
+    ],
+    "color": "#eab308",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-MENT-007",
+    "title": "HOBBY TIME & REJUVENATION",
+    "calendarStation": "1.1 Mental & Spiritual Wealth Muscle Optimization Station",
+    "startTime": "14:00",
+    "endTime": "15:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Unstructured creative play, musical expression, nature walks, and joy generation.",
+    "notifications": [
+      "10 minutes before"
+    ],
+    "color": "#eab308",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-MENT-008",
+    "title": "NEW SKILL PRACTICE",
+    "calendarStation": "1.1 Mental & Spiritual Wealth Muscle Optimization Station",
+    "startTime": "21:00",
+    "endTime": "21:45",
+    "daysOfWeek": [
+      1
+    ],
+    "recurrenceLabel": "Weekly on Monday",
+    "description": "Deliberate practice on high-value emerging competency.",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#eab308",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-MENT-009",
+    "title": "MENTAL & SPIRITUAL SPRINT PLANNING & REVIEW",
+    "calendarStation": "1.1 Mental & Spiritual Wealth Muscle Optimization Station",
+    "startTime": "18:00",
+    "endTime": "18:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Review emotional resilience, mindfulness consistency, and plan spiritual development milestones.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#eab308",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-REL-001",
+    "title": "PRIMARY HOUSEHOLD MEMBER CATCHUP",
+    "calendarStation": "1.3 Relationships Optimization Station",
+    "startTime": "20:00",
+    "endTime": "20:45",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on weekdays (Mon-Fri)",
+    "description": "Dedicated active listening, empathy, mutual support, and presence with primary household members.",
+    "linkedWorkspaceUrl": "https://trello.com/b/OICqLtyE/relationships-optimization-station",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#ec4899",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-REL-002",
+    "title": "ROMANTIC RELATIONSHIP OPTIMIZATION",
+    "calendarStation": "1.3 Relationships Optimization Station",
+    "startTime": "19:00",
+    "endTime": "20:45",
+    "daysOfWeek": [
+      5
+    ],
+    "recurrenceLabel": "Weekly on Friday",
+    "description": "Quality time, shared experiences, deep conversation, and relationship bond nurturing.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#ec4899",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-REL-003",
+    "title": "NETWORK OPTIMIZATION",
+    "calendarStation": "1.3 Relationships Optimization Station",
+    "startTime": "16:00",
+    "endTime": "17:00",
+    "daysOfWeek": [
+      3
+    ],
+    "recurrenceLabel": "Weekly on Wednesday",
+    "description": "Professional relationship nurturing, peer check-ins, mentor catchups, and ecosystem building.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#ec4899",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-REL-004",
+    "title": "RELATIONSHIP SPRINT PLANNING & REVIEW",
+    "calendarStation": "1.3 Relationships Optimization Station",
+    "startTime": "19:00",
+    "endTime": "19:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Assess relational health, communication cadence, and plan upcoming social/family engagements.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#ec4899",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-HOUSE-001",
+    "title": "HOUSEHOLD ECOMACH OPTIMIZATION",
+    "calendarStation": "2 Household ecomach Optimization Station",
+    "startTime": "05:00",
+    "endTime": "05:45",
+    "daysOfWeek": [
+      2,
+      4
+    ],
+    "recurrenceLabel": "Weekly on Tuesday, Thursday",
+    "description": "Living space order, pantry staging, equipment maintenance, and domestic flow optimization.",
+    "linkedCardId": "TASK-006",
+    "linkedWorkspaceUrl": "https://trello.com/b/OICqLtyE/household-ecomach-optimization-station",
+    "notifications": [
+      "5 minutes before",
+      "15 minutes before"
+    ],
+    "color": "#8b5cf6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-HOUSE-002",
+    "title": "ECOMACHEAN HOUSEHOLD DAY PREP",
+    "calendarStation": "2 Household ecomach Optimization Station",
+    "startTime": "07:00",
+    "endTime": "07:45",
+    "daysOfWeek": [
+      6
+    ],
+    "recurrenceLabel": "Weekly on Saturday",
+    "description": "Weekend household maintenance, deep sanitization, and domestic logistics organizing.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#8b5cf6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-HOUSE-003",
+    "title": "HOUSEHOLD SPRINT PLANNING & RETROSPECTIVE",
+    "calendarStation": "2 Household ecomach Optimization Station",
+    "startTime": "10:00",
+    "endTime": "10:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Household resource budget review, chore allocation, inventory planning, and home improvement sprint.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#8b5cf6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-HOUSE-004",
+    "title": "HOUSEHOLD MEMBERS MEETUP",
+    "calendarStation": "2 Household ecomach Optimization Station",
+    "startTime": "14:00",
+    "endTime": "14:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Family council / household sync: Calendar coordination, shared responsibilities, and upcoming events.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#8b5cf6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-HOUSE-005",
+    "title": "DAILY SCRUM MEETING (Household)",
+    "calendarStation": "2 Household ecomach Optimization Station",
+    "startTime": "19:45",
+    "endTime": "20:00",
+    "daysOfWeek": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recurrenceLabel": "Weekly on weekdays (Mon-Fri)",
+    "description": "Evening household quick sync: Tidy environment, kitchen reset, and tomorrow schedule coordination.",
+    "notifications": [
+      "5 minutes before"
+    ],
+    "color": "#8b5cf6",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-COMM-001",
+    "title": "COMMUNITY OPTIMIZATION",
+    "calendarStation": "3 Community ecomach Optimization Station",
+    "startTime": "13:00",
+    "endTime": "13:45",
+    "daysOfWeek": [
+      3
+    ],
+    "recurrenceLabel": "Weekly on Wednesday",
+    "description": "Community initiatives, neighborhood engagement, civic contributions, and ecosystem support.",
+    "linkedWorkspaceUrl": "https://trello.com/b/29Rdjh2S/community-ecomach-optimization-station",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#06b6d4",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-COMM-002",
+    "title": "COMMUNITY MEMBER'S MEETING",
+    "calendarStation": "3 Community ecomach Optimization Station",
+    "startTime": "16:00",
+    "endTime": "16:45",
+    "daysOfWeek": [
+      6
+    ],
+    "recurrenceLabel": "Weekly on Saturday",
+    "description": "Monthly/weekly community member gathering, cooperative projects, and collective organizing.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#06b6d4",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-COMM-003",
+    "title": "ECOMACHEAN COMMUNITY DAY PREP",
+    "calendarStation": "3 Community ecomach Optimization Station",
+    "startTime": "08:00",
+    "endTime": "08:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Sunday morning community service prep, volunteer materials assembly, and outreach agenda.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#06b6d4",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-COMM-004",
+    "title": "COMMUNITY SPRINT PLANNING & REVIEW",
+    "calendarStation": "3 Community ecomach Optimization Station",
+    "startTime": "10:00",
+    "endTime": "11:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Community sprint cycle: Review impact initiatives, volunteer burndown, and plan next civic actions.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#06b6d4",
+    "creator": "Bonga Ngubo"
+  },
+  {
+    "id": "GCAL-COMM-005",
+    "title": "COMMUNITY ECOMACH OPTIMIZATION (Fieldwork)",
+    "calendarStation": "3 Community ecomach Optimization Station",
+    "startTime": "12:00",
+    "endTime": "12:45",
+    "daysOfWeek": [
+      0
+    ],
+    "recurrenceLabel": "Weekly on Sunday",
+    "description": "Local community fieldwork, environmental stewardship, and social capital building.",
+    "notifications": [
+      "15 minutes before"
+    ],
+    "color": "#06b6d4",
+    "creator": "Bonga Ngubo"
+  }
+]

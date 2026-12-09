@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "url": "https://n8n.example.com/webhook/test",
+  "provider": "n8n",
+  "notifyEmail": "BongaKJ@gmail.com"
+}

@@ -1,0 +1,8 @@
+{
+  "allowAll": true,
+  "hosts": [
+    ".shares.zrok.io",
+    ".share.zrok.io",
+    "bongangubo.shares.zrok.io"
+  ]
+}

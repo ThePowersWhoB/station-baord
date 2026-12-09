@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Station Hub
+Comment=Launch Station Hub Workspace
+Exec=bash -c "cd \"$(dirname \"$0\")\" && ./open-station-linux.sh"
+Terminal=true
+Icon=utilities-terminal
+Categories=Development;Office;
