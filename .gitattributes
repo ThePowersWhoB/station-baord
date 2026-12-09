@@ -1,0 +1,2 @@
+bin/zrok.exe filter=lfs diff=lfs merge=lfs -text
+bin/zrok2.exe filter=lfs diff=lfs merge=lfs -text
